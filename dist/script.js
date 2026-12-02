@@ -1,12 +1,24 @@
 const video = document.querySelector('#inviteVideo');
-const soundButton = document.querySelector('#soundButton');
+const videoPlay = document.querySelector('#videoPlay');
 
-soundButton?.addEventListener('click', () => {
-  video.muted = !video.muted;
-  soundButton.querySelector('.sound-label').textContent = video.muted ? 'со звуком' : 'выключить звук';
-  soundButton.querySelector('.sound-icon').textContent = video.muted ? '♪' : '×';
-  soundButton.setAttribute('aria-label', video.muted ? 'Включить звук' : 'Выключить звук');
-  if (video.paused) video.play();
+videoPlay?.addEventListener('click', async () => {
+  if (video.ended) video.currentTime = 0;
+  video.muted = false;
+  await video.play();
+});
+
+video?.addEventListener('play', () => videoPlay.classList.add('is-hidden'));
+video?.addEventListener('pause', () => {
+  if (!video.ended) {
+    videoPlay.querySelector('.play-label').innerHTML = 'продолжить<br>просмотр';
+    videoPlay.setAttribute('aria-label', 'Продолжить видеоприглашение');
+    videoPlay.classList.remove('is-hidden');
+  }
+});
+video?.addEventListener('ended', () => {
+  videoPlay.querySelector('.play-label').innerHTML = 'посмотреть<br>ещё раз';
+  videoPlay.setAttribute('aria-label', 'Посмотреть видеоприглашение ещё раз');
+  videoPlay.classList.remove('is-hidden');
 });
 
 const observer = new IntersectionObserver((entries) => {
