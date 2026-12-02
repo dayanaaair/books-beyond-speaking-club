@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try 5 expressions from the Books & Beyond speaking club vocabulary practice.">
+<title>Books &amp; Beyond · Vocabulary Demo</title>
+<style>
+:root{color-scheme:light;--paper:#f2ecdf;--card:#fffaf0;--ink:#203126;--muted:#586354;--line:#cfc8b7;--rust:#a54434;--green:#294c37;--soft:#e6ecdc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid var(--line);padding:15px 0}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font:bold 1.35rem Georgia,serif}.brand i,.hero em{color:var(--rust)}
+small,.meta{font-size:.875rem;color:var(--muted)}.hero{padding:42px 0 25px}.hero h1{font:clamp(2.6rem,7vw,5.75rem)/.98 Georgia,serif;letter-spacing:-.05em;margin:0 0 15px}.hero p{margin:0;color:var(--muted)}
+nav,.actions{display:flex;flex-wrap:wrap;gap:8px}nav{margin-bottom:15px}.actions{margin-top:18px}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:9px 14px;min-height:44px}button:hover:not(:disabled){border-color:var(--green);background:var(--soft)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+button[aria-current="step"],button.primary,.rating button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}button.primary:hover:not(:disabled),button[aria-current="step"]:hover{background:#365c43}
+.panel{padding:clamp(18px,4vw,36px);background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 24px #30201308}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h2{font:clamp(1.7rem,4vw,2.4rem)/1.1 Georgia,serif;margin:0}h3{margin:0;font:1.55rem/1.2 Georgia,serif}
+.instructions{color:var(--muted);margin:8px 0 18px}.track{height:5px;border-radius:10px;background:#e8e2d5;margin-bottom:22px;overflow:hidden}.track span{display:block;height:100%;background:var(--green)}
+.study{padding:23px;background:#f3ecde;border-radius:10px;border-left:3px solid var(--rust)}.study p{margin:8px 0 0}.translation{color:var(--muted)}summary{cursor:pointer;margin-top:12px;color:var(--green)}
+.prompt{font:clamp(1.25rem,3vw,1.65rem)/1.45 Georgia,serif;margin:0 0 18px}.blank{color:var(--rust);font-weight:bold;white-space:nowrap}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.options button{text-align:left}.options button[aria-pressed=true]{border-color:var(--green);background:var(--soft);box-shadow:inset 0 0 0 1px var(--green)}
+.feedback{margin-top:15px;padding:12px 14px;background:var(--soft);border-radius:8px}.feedback.try{background:#f7e6dc}.feedback p{margin:0}.feedback p+p{margin-top:4px}.hint{margin:10px 0 0;color:var(--muted)}
+input[type=text]{min-height:46px;width:100%;border:1px solid var(--line);border-radius:8px;background:white;padding:8px 12px;color:var(--ink)}
+.rating-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.rating-choice{display:grid;align-content:start;gap:4px;text-align:left;padding:14px;min-height:84px;border-top-width:4px}
+.rating-choice span{font-size:.875rem;color:var(--muted)}.rating-choice[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--green)}
+[data-level="3"]{--rating-color:var(--green)}[data-level="2"]{--rating-color:#a86b40}[data-level="1"]{--rating-color:var(--rust)}
+.rating-choice{border-top-color:var(--rating-color)}.chart{display:grid;gap:9px}
+.rating-group{border:1px solid var(--line);border-radius:8px;padding:0 12px}.rating-group summary{display:grid;grid-template-columns:1fr auto;gap:6px;margin:0;padding:10px 0;min-height:44px}.rating-group summary span:first-child::before{content:"＋ ";color:var(--muted)}.rating-group[open] summary span:first-child::before{content:"− "}
+.meter{grid-column:1/-1;height:8px;background:#e8e2d5;border-radius:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--rating-color)}
+.rating-items{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px}.rating-items button{font-size:.9rem}
+@media(max-width:570px){.rating-options{grid-template-columns:1fr}.rating-choice{min-height:62px;padding:9px 12px}}
+footer{margin:25px 0 35px;color:var(--rust);font:italic 1.2rem Georgia,serif}@media(max-width:570px){.hero{padding-top:27px}.options{grid-template-columns:1fr}.mast small{max-width:45%;text-align:right}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast"><span class="brand">books <i>&amp;</i> beyond</span><small>English speaking club · B1+ / B2</small></div></header>
+<main class="wrap">
+<div class="hero"><h1>Books, habits<br><em>&amp; honest opinions</em></h1><p>Vocabulary demo · Practice 5 expressions about books and reading.</p></div>
+<nav id="nav" aria-label="Practice stages"></nav>
+<section id="panel" class="panel" aria-labelledby="stage-title"></section>
+<footer lang="ru">Увидимся на встрече 7 декабря!</footer>
+</main>
+<script>
+const cards = [
+  ["get back into reading","снова начать читать","start reading again after a break","I want to get back into reading. I’ll start with a short book.","I stopped reading last year, but I want to ___.","I used to read every night. This year I want to ___.","get back into reading","снова начать читать",["finish this book","read less","give up on it"],[],["I want to get back ___ reading.","into",["in","to","on"]]],
+  ["I couldn’t put it down","я не могла оторваться от книги","enjoy a book so much you can’t stop reading","I wanted to go to bed, but I couldn’t put it down.","I planned to read one page, but ___ and finished the book that night.","I read until 2 a.m. because ___.","I couldn’t put it down","я не могла от неё оторваться",["I put it down","I lost interest","I stopped reading"],["I could not put it down"],["I read until midnight. I couldn’t put it ___.","down",["off","out","away"]]],
+  ["give up on a book halfway through","бросить книгу на середине","stop reading a book around the middle","I gave up on it halfway through. I didn’t care how it ended.","I read half of the book, got bored, and ___.","I only read the first half. I ___.","gave up on it halfway through","бросила её на середине",["finished it that night","read it again","kept reading"],["gave up on the book halfway through","gave up on it half way through"],["I gave up ___ the book halfway through.","on",["at","for","with"]]],
+  ["live up to the hype","оправдать ожидания после восторженных отзывов","be as good as people said it would be","Everyone loved the book. I think it lived up to the hype.","My friends said it was great. I read it and thought so too. It ___.","Everyone online said the book was amazing. It really ___.","lived up to the hype","оправдал ожидания",["was worse than they said","was nothing special","wasn’t that good"],[],["It lived ___ to the hype.","up",["on","out","off"]]],
+  ["resonate with me","откликнуться, напомнить о собственном опыте","feel connected to your own life or feelings","The part about moving to a new city really resonated with me.","She missed her family after moving away. That ___ because I felt the same when I moved.","I grew up in a small town too, so that part really ___.","resonated with me","мне откликнулась",["felt very different from my life","made no sense to me","was hard to believe"],[],["That part resonated ___ me.","with",["to","for","at"]]]
+].map(([phrase,ru,meaning,example,context,recall,answer,cue,distractors,alternatives,particle]) =>
+  ({phrase,ru,meaning,example,context,recall,answer,cue,distractors,alternatives,particle}));
+
+const titles = {study:"Explore",particles:"Small words",match:"Match",context:"In context",recall:"Recall",ratings:"Your snapshot",review:"Review"};
+const stages = ["study","particles","match","context","recall","ratings"];
+const quizStages = ["particles","match","context","recall"];
+const directions = {
+  study:"Read the expression and see how it sounds in a sentence.",
+  particles:"Choose the missing word. Pay attention to prepositions and other small words in each expression.",
+  match:"Choose the meaning of the expression.",
+  context:"Choose the expression that best fits the situation.",
+  recall:"Type the missing expression. Use the meaning in Russian if you need it.",
+  review:"Recall the expressions you marked for review or missed in a previous round."
+};
+const levels = ["","I need more practice","I recognize it","I can recall it"];
+const ratingDescriptions = ["","I needed the answer or a hint.","I know what it means when I see it.","I can remember it without help."];
+const indexes = cards.map((_,index) => index);
+const storageKey = "books-beyond-vocabulary-demo-v1";
+const nav = document.getElementById("nav");
+const panel = document.getElementById("panel");
+
+function shuffle(items) {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index],shuffled[other]] = [shuffled[other],shuffled[index]];
+  }
+  return shuffled;
+}
+function makeRound(items = indexes) {
+  return {order:shuffle(items),position:0,results:{}};
+}
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved?.rounds?.recall && titles[saved.stage]) {
+      saved.rounds.particles ??= makeRound();
+      return saved;
+    }
+  } catch {}
+  return {stage:"study",study:0,rounds:{particles:makeRound(),match:makeRound(),context:makeRound(),recall:makeRound(),review:makeRound([])},ratings:{},reviewed:{}};
+}
+function save() {
+  try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {}
+}
+function normalize(value) {
+  return value.toLowerCase().replace(/[’‘ʼ]/g,"'").trim().replace(/[.!?…]+$/g,"").replace(/\s+/g," ").trim();
+}
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function gap(text) {
+  return escapeHtml(text).replaceAll("___",'<span class="blank">_____</span>');
+}
+function heading(stage, count = "") {
+  return '<div class="heading"><h2 id="stage-title" tabindex="-1">' + titles[stage] + '</h2><span class="meta">' + count + '</span></div>';
+}
+function progress(done,total) {
+  return '<div class="track" role="progressbar" aria-label="Stage progress" aria-valuenow="' + done + '" aria-valuemax="' + total
+    + '"><span style="width:' + (done / total * 100) + '%"></span></div>';
+}
+function button(text,handler,primary = false,disabled = false) {
+  const element = document.createElement("button");
+  element.type = "button";
+  element.textContent = text;
+  if (primary) element.className = "primary";
+  element.disabled = disabled;
+  element.addEventListener("click",handler);
+  return element;
+}
+function go(stage) {
+  state.stage = stage;
+  save();
+  render();
+  document.getElementById("stage-title").focus();
+}
+function render() {
+  nav.replaceChildren();
+  const shown = state.stage === "review" ? [...stages,"review"] : stages;
+  for (const stage of shown) {
+    const item = button(titles[stage],() => go(stage));
+    if (stage === state.stage) item.setAttribute("aria-current","step");
+    nav.append(item);
+  }
+  if (state.stage === "study") renderStudy();
+  else if (state.stage === "ratings") renderRatings();
+  else renderRound(state.stage);
+}
+function renderStudy() {
+  const card = cards[state.study];
+  const last = state.study === cards.length - 1;
+  panel.innerHTML = heading("study",(state.study + 1) + " / " + cards.length)
+    + '<p class="instructions">' + directions.study + '</p>' + progress(state.study + 1,cards.length)
+    + '<article class="study"><h3>' + escapeHtml(card.phrase) + '</h3><p>' + escapeHtml(card.example)
+    + '</p><details><summary>Meaning</summary><p>' + escapeHtml(card.meaning) + '</p><p lang="ru" class="translation">'
+    + escapeHtml(card.ru) + '</p></details></article><div class="actions"></div>';
+  panel.querySelector(".actions").append(
+    button("Previous",() => { state.study--; go("study"); },false,state.study === 0),
+    button(last ? "Practice small words" : "Next expression",() => {
+      if (last) go("particles");
+      else { state.study++; go("study"); }
+    },true)
+  );
+}
+function questionFor(stage,index) {
+  const card = cards[index];
+  if (stage === "particles") {
+    const [prompt,answer,distractors] = card.particle;
+    return {prompt:gap(prompt),answer,options:shuffle([answer,...distractors]),feedback:prompt.replace("___",answer)};
+  }
+  if (stage === "match") {
+    const distractors = shuffle(indexes.filter(item => item !== index)).slice(0,3).map(item => cards[item].meaning);
+    return {prompt:escapeHtml(card.phrase),answer:card.meaning,options:shuffle([card.meaning,...distractors])};
+  }
+  if (stage === "context") return {prompt:gap(card.context),answer:card.answer,options:shuffle([card.answer,...card.distractors])};
+  return {prompt:gap(card.recall),answer:card.answer,alternatives:card.alternatives};
+}
+function renderRound(stage) {
+  const round = state.rounds[stage];
+  if (round.position >= round.order.length) { renderRoundEnd(stage,round); return; }
+  const index = round.order[round.position];
+  const card = cards[index];
+  const question = questionFor(stage,index);
+  const previous = round.results[index];
+  const typed = !question.options;
+  panel.innerHTML = heading(stage,(round.position + 1) + " / " + round.order.length)
+    + '<p class="instructions">' + directions[stage] + '</p>' + progress(round.position + Number(Boolean(previous)),round.order.length)
+    + '<p class="prompt">' + question.prompt + '</p><form><div class="response"></div><p class="hint" lang="ru" hidden></p>'
+    + '<div class="feedback" aria-live="polite" hidden></div><div class="actions"></div></form>';
+  const form = panel.querySelector("form");
+  const response = form.querySelector(".response");
+  const actions = form.querySelector(".actions");
+  const feedback = form.querySelector(".feedback");
+  const hint = form.querySelector(".hint");
+  const draft = round.draft ?? {};
+  let selected = previous?.value ?? draft.value ?? "";
+  let usedHint = previous?.usedHint ?? Boolean(draft.usedHint);
+  let firstMiss = previous?.firstMiss ?? Boolean(draft.firstMiss);
+  let input;
+  const check = document.createElement("button");
+  check.type = "submit";
+  check.className = "primary";
+  check.textContent = "Check";
+  check.disabled = !selected.trim();
+  function rememberDraft() {
+    round.draft = {value:input?.value ?? selected,usedHint,firstMiss,options:question.options};
+    save();
+  }
+  if (typed) {
+    input = document.createElement("input");
+    input.type = "text";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.setAttribute("autocapitalize","off");
+    input.setAttribute("aria-label","Missing expression");
+    input.placeholder = "Type the missing expression";
+    input.value = selected;
+    input.addEventListener("input",() => {
+      check.disabled = !input.value.trim();
+      rememberDraft();
+    });
+    response.append(input);
+  } else {
+    response.className = "options";
+    question.options = previous?.options ?? draft.options ?? question.options;
+    for (const option of question.options) {
+      const item = button(option,() => {
+        selected = option;
+        for (const other of response.children) other.setAttribute("aria-pressed",String(other === item));
+        check.disabled = false;
+        rememberDraft();
+      });
+      item.setAttribute("aria-pressed",String(selected === option));
+      response.append(item);
+    }
+  }
+  actions.append(check);
+  if (typed) {
+    hint.hidden = !usedHint;
+    hint.textContent = card.cue;
+    const hintButton = button("Hint",() => {
+      usedHint = true;
+      hint.hidden = false;
+      hintButton.disabled = true;
+      rememberDraft();
+      input.focus();
+    },false,usedHint);
+    actions.append(hintButton);
+  }
+  actions.append(button("Show answer",() => finish("revealed")));
+
+  function showResult(result) {
+    if (input) input.disabled = true;
+    for (const item of response.querySelectorAll("button")) item.disabled = true;
+    feedback.hidden = false;
+    feedback.classList.toggle("try",result.status !== "correct");
+    feedback.innerHTML = '<p><strong>' + (result.status === "correct" ? "Correct!" : "Answer") + '</strong> · '
+      + escapeHtml(question.feedback ?? question.answer) + '</p><p>' + escapeHtml(card.example) + '</p>';
+    actions.replaceChildren(button(round.position === round.order.length - 1 ? "See result" : "Next question",() => {
+      round.position++;
+      go(stage);
+    },true));
+  }
+  function finish(status) {
+    const result = {status,usedHint,firstMiss,value:input?.value ?? selected,options:question.options};
+    round.results[index] = result;
+    delete round.draft;
+    if (stage === "review") state.reviewed[index] = status === "correct" && !usedHint && !firstMiss;
+    save();
+    showResult(result);
+    actions.firstElementChild.focus();
+  }
+  form.addEventListener("submit",event => {
+    event.preventDefault();
+    if (round.results[index]) return;
+    const value = input?.value ?? selected;
+    if (!value.trim()) return;
+    if ([question.answer,...(question.alternatives ?? [])].some(answer => normalize(answer) === normalize(value))) {
+      finish("correct");
+    } else {
+      firstMiss = true;
+      rememberDraft();
+      feedback.hidden = false;
+      feedback.classList.add("try");
+      feedback.textContent = typed ? "Try again. Check the wording or use the hint." : "Try another option.";
+    }
+  });
+  if (previous) showResult(previous);
+}
+function renderRoundEnd(stage,round) {
+  const correct = Object.values(round.results).filter(result => result.status === "correct");
+  const independent = correct.filter(result => !result.firstMiss && !result.usedHint).length;
+  const next = {particles:"match",match:"context",context:"recall",recall:"ratings",review:"ratings"}[stage];
+  panel.innerHTML = heading(stage) + '<p><strong>' + correct.length + ' / ' + round.order.length
+    + ' correct</strong> · ' + independent + ' on the first try without a hint</p><div class="actions"></div>';
+  panel.querySelector(".actions").append(
+    button(stage === "review" ? "Back to your snapshot" : "Continue to " + titles[next].toLowerCase(),() => go(next),true),
+    button("Retry this round",() => { state.rounds[stage] = makeRound(round.order); go(stage); })
+  );
+}
+function needsReview(index) {
+  if (state.reviewed[index]) return false;
+  const rating = state.ratings[index];
+  if (rating && rating < 3) return true;
+  return quizStages.some(stage => {
+    const result = state.rounds[stage].results[index];
+    return result && (result.status !== "correct" || result.firstMiss || result.usedHint);
+  });
+}
+function saveRating(index, level) {
+  if (state.ratings[index] !== level) delete state.reviewed[index];
+  state.ratings[index] = level;
+  save();
+}
+
+function renderRatings(position = indexes.findIndex(index => !state.ratings[index])) {
+  if (position === -1 || position === cards.length) {
+    renderSnapshot();
+    return;
+  }
+  const card = cards[position];
+  const count = Object.keys(state.ratings).length;
+  panel.innerHTML = heading("ratings",(position + 1) + " / " + cards.length)
+    + '<p class="instructions">Think back to the exercises. How well do you remember this expression?</p>'
+    + progress(count,cards.length) + '<article class="study"><h3>' + escapeHtml(card.phrase)
+    + '</h3></article><div class="rating-options" role="group" aria-label="How well you remember this expression"></div><div class="actions"></div>';
+  const list = panel.querySelector(".rating-options");
+  function move(next) {
+    renderRatings(next);
+    document.getElementById("stage-title").focus();
+  }
+  for (const level of [3,2,1]) {
+    const item = button("",() => {
+      saveRating(position,level);
+      const next = indexes.find(index => index > position && !state.ratings[index])
+        ?? indexes.find(index => !state.ratings[index]) ?? cards.length;
+      move(next);
+    });
+    item.className = "rating-choice";
+    item.dataset.level = level;
+    item.setAttribute("aria-pressed",String(state.ratings[position] === level));
+    item.innerHTML = '<strong>' + levels[level] + '</strong><span>' + ratingDescriptions[level] + '</span>';
+    list.append(item);
+  }
+  panel.querySelector(".actions").append(
+    button("Previous expression",() => move(position - 1),false,position === 0),
+    button("See results",() => move(cards.length),false,count === 0)
+  );
+}
+
+function renderSnapshot() {
+  const count = Object.keys(state.ratings).length;
+  const review = indexes.filter(needsReview);
+  panel.innerHTML = heading("ratings",count + " / " + cards.length + " rated")
+    + '<p class="instructions">Open a group to see your expressions and change any rating.</p>'
+    + '<div class="chart"></div><div class="actions"></div>';
+  const chart = panel.querySelector(".chart");
+  for (const level of [3,2,1]) {
+    const rated = indexes.filter(index => state.ratings[index] === level);
+    const group = document.createElement("details");
+    group.className = "rating-group";
+    group.dataset.level = level;
+    group.innerHTML = '<summary><span>' + levels[level] + '</span><strong>' + rated.length
+      + '</strong><span class="meter" aria-hidden="true"><i style="width:' + (rated.length / cards.length * 100)
+      + '%"></i></span></summary><div class="rating-items"></div>';
+    const items = group.querySelector(".rating-items");
+    if (rated.length === 0) items.textContent = "No expressions in this group yet.";
+    for (const index of rated) {
+      items.append(button(cards[index].phrase,() => {
+        renderRatings(index);
+        document.getElementById("stage-title").focus();
+      }));
+    }
+    chart.append(group);
+  }
+  const actions = panel.querySelector(".actions");
+  actions.append(button(review.length ? "Review " + review.length + " expressions" : "Practice recall again",() => {
+    if (review.length) {
+      state.rounds.review = makeRound(review);
+      go("review");
+    } else {
+      state.rounds.recall = makeRound();
+      go("recall");
+    }
+  },true));
+  if (count < cards.length) {
+    actions.append(button("Continue rating",() => {
+      renderRatings();
+      document.getElementById("stage-title").focus();
+    }));
+  }
+}
+const state = load();
+render();
+</script>
+</body>
+</html>
