@@ -38,8 +38,8 @@
       <div class="video-stage reveal" aria-label="Видеоприглашение Ангелины">
         <div class="scribble scribble-one">read more</div>
         <div class="video-blob">
-          <video id="inviteVideo" autoplay muted loop playsinline preload="metadata">
-            <source src="assets/angelina-invitation.mov" type="video/quicktime">
+          <video id="inviteVideo" autoplay muted loop playsinline preload="auto" poster="assets/angelina-portrait.jpg">
+            <source src="assets/angelina-invitation.mp4" type="video/mp4">
           </video>
           <button class="sound-button" id="soundButton" type="button" aria-label="Включить звук">
             <span class="sound-icon">♪</span><span class="sound-label">со звуком</span>
@@ -60,7 +60,7 @@
     <section class="manifesto shell section reveal" id="details">
       <p class="section-label">what to expect</p>
       <div class="manifesto-grid">
-        <h2>Не лекция.<br>Не экзамен.<br><em>Разговор.</em></h2>
+        <h2>Практика.<br>Диалог.<br><em>Живая речь.</em></h2>
         <div class="manifesto-copy">
           <p>До встречи вы получите небольшой интерактивный сайт с полезной лексикой и парой упражнений. На встрече наша главная задача — не просто «узнать» выражения, а <strong>пустить их в речь</strong>.</p>
           <p>Будем работать в парах и обсуждать мысли всей группой, чтобы у каждого было достаточно времени говорить, слушать и пробовать ещё раз.</p>
@@ -75,10 +75,20 @@
           <h2>75 минут живого английского</h2>
           <p>Небольшая группа до 10 человек — достаточно мнений, но никто не теряется в толпе.</p>
         </div>
-        <div class="steps">
-          <article class="step reveal"><span>before</span><div class="step-icon">Aa</div><h3>Готовимся</h3><p>Знакомимся с лексикой и делаем пару коротких заданий в своём темпе.</p></article>
-          <article class="step reveal"><span>during</span><div class="step-icon">☏</div><h3>Говорим в парах</h3><p>Обсуждаем вопросы в breakout rooms и сразу используем новые выражения.</p></article>
-          <article class="step reveal"><span>together</span><div class="step-icon">✦</div><h3>Делимся</h3><p>Возвращаемся в группу, слушаем друг друга и находим новые способы выразить мысль.</p></article>
+        <div class="route-map" aria-label="Маршрут встречи">
+          <svg class="route-line" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true"><path d="M80 185 C220 20, 350 30, 485 145 S735 260, 920 70"/></svg>
+          <article class="route-stop stop-one reveal">
+            <div class="map-pin"><span>Aa</span></div>
+            <div class="stop-card"><small>до встречи</small><h3>Собираем словарь</h3><p>Знакомимся с лексикой и делаем пару коротких заданий в своём темпе.</p><span class="map-note">ваш темп</span></div>
+          </article>
+          <article class="route-stop stop-two reveal">
+            <div class="map-pin"><span>☏</span></div>
+            <div class="stop-card"><small>в Zoom</small><h3>Пробуем в диалоге</h3><p>Обсуждаем вопросы в парах и сразу встраиваем новые выражения в живую речь.</p><span class="map-note">pair talk</span></div>
+          </article>
+          <article class="route-stop stop-three reveal">
+            <div class="map-pin"><span>✦</span></div>
+            <div class="stop-card"><small>вместе</small><h3>Расширяем идеи</h3><p>Слушаем разные мнения, делимся своими и замечаем новые способы выразить мысль.</p><span class="map-note">one group</span></div>
+          </article>
         </div>
       </div>
     </section>
@@ -86,7 +96,7 @@
     <section class="phrases shell section reveal" aria-label="Примеры выражений">
       <div class="phrases-title">
         <p class="section-label">words into speech</p>
-        <h2>Вы уйдёте не со списком слов,<br>а с фразами, которые уже <em>ваши</em>.</h2>
+        <h2>Вы уйдёте с фразами,<br>которые уже сделали шаг в вашу <em>активную лексику</em>.</h2>
       </div>
       <div class="phrase-board">
         <button class="phrase active" type="button">I couldn’t put it down</button>
@@ -103,6 +113,10 @@
           <p class="section-label">your host</p>
           <p class="handwritten">meet</p>
           <h2>Ангелина</h2>
+          <figure class="host-photo">
+            <img src="assets/angelina-portrait.jpg" alt="Преподаватель Ангелина" loading="lazy">
+            <figcaption>your speaking club host</figcaption>
+          </figure>
           <a class="text-link" href="https://t.me/guided_byangel" target="_blank" rel="noopener">telegram Ангелины <span>↗</span></a>
         </div>
         <div class="host-story reveal">
