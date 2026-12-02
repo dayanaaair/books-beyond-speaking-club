@@ -47,3 +47,37 @@ document.querySelectorAll('.accordion details').forEach((detail) => {
     });
   });
 });
+
+const countdownCard = document.querySelector('#registrationCountdown');
+
+if (countdownCard) {
+  const deadline = new Date(countdownCard.dataset.deadline).getTime();
+  const fields = {
+    days: document.querySelector('#countDays'),
+    hours: document.querySelector('#countHours'),
+    minutes: document.querySelector('#countMinutes'),
+    seconds: document.querySelector('#countSeconds')
+  };
+  let countdownInterval;
+
+  const updateCountdown = () => {
+    const distance = deadline - Date.now();
+    if (distance <= 0) {
+      countdownCard.classList.add('is-ended');
+      countdownCard.innerHTML = '<div class="countdown-ended"><span>✦</span><strong>Запись завершена</strong><small>До встречи в разговорном клубе</small></div>';
+      clearInterval(countdownInterval);
+      return;
+    }
+
+    const day = 86400000;
+    const hour = 3600000;
+    const minute = 60000;
+    fields.days.textContent = String(Math.floor(distance / day)).padStart(2, '0');
+    fields.hours.textContent = String(Math.floor((distance % day) / hour)).padStart(2, '0');
+    fields.minutes.textContent = String(Math.floor((distance % hour) / minute)).padStart(2, '0');
+    fields.seconds.textContent = String(Math.floor((distance % minute) / 1000)).padStart(2, '0');
+  };
+
+  updateCountdown();
+  countdownInterval = setInterval(updateCountdown, 1000);
+}
