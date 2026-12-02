@@ -18,9 +18,16 @@ button[aria-current="step"],button.primary,.rating button[aria-pressed=true]{bac
 .prompt{font:clamp(1.25rem,3vw,1.65rem)/1.45 Georgia,serif;margin:0 0 18px}.blank{color:var(--rust);font-weight:bold;white-space:nowrap}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.options button{text-align:left}.options button[aria-pressed=true]{border-color:var(--green);background:var(--soft);box-shadow:inset 0 0 0 1px var(--green)}
 .feedback{margin-top:15px;padding:12px 14px;background:var(--soft);border-radius:8px}.feedback.try{background:#f7e6dc}.feedback p{margin:0}.feedback p+p{margin-top:4px}.hint{margin:10px 0 0;color:var(--muted)}
 input[type=text]{min-height:46px;width:100%;border:1px solid var(--line);border-radius:8px;background:white;padding:8px 12px;color:var(--ink)}
-.rating{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,44px);align-items:center;gap:5px;border-bottom:1px solid #e8e1d4;padding:6px 0}.rating button{padding:0}.legend{font-size:.9rem;color:var(--muted)}
-.chart{margin-top:22px}.bars{display:grid;gap:8px;margin-top:10px}.bar{display:grid;grid-template-columns:minmax(105px,160px) 1fr 2rem;align-items:center;gap:8px;font-size:.9rem}.bar div{height:12px;background:#e8e2d5;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}.bar:nth-child(2) i{background:#a86b40}.bar:nth-child(3) i{background:var(--rust)}
-footer{margin:25px 0 35px;color:var(--rust);font:italic 1.2rem Georgia,serif}@media(max-width:570px){.hero{padding-top:27px}.options{grid-template-columns:1fr}.rating{font-size:.92rem}.mast small{max-width:45%;text-align:right}}
+.rating-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.rating-choice{display:grid;align-content:start;gap:4px;text-align:left;padding:14px;min-height:84px;border-top-width:4px}
+.rating-choice span{font-size:.875rem;color:var(--muted)}.rating-choice[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--green)}
+[data-level="3"]{--rating-color:var(--green)}[data-level="2"]{--rating-color:#a86b40}[data-level="1"]{--rating-color:var(--rust)}
+.rating-choice{border-top-color:var(--rating-color)}.chart{display:grid;gap:9px}
+.rating-group{border:1px solid var(--line);border-radius:8px;padding:0 12px}.rating-group summary{display:grid;grid-template-columns:1fr auto;gap:6px;margin:0;padding:10px 0;min-height:44px}.rating-group summary span:first-child::before{content:"＋ ";color:var(--muted)}.rating-group[open] summary span:first-child::before{content:"− "}
+.meter{grid-column:1/-1;height:8px;background:#e8e2d5;border-radius:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--rating-color)}
+.rating-items{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px}.rating-items button{font-size:.9rem}
+@media(max-width:570px){.rating-options{grid-template-columns:1fr}.rating-choice{min-height:62px;padding:9px 12px}}
+footer{margin:25px 0 35px;color:var(--rust);font:italic 1.2rem Georgia,serif}@media(max-width:570px){.hero{padding-top:27px}.options{grid-template-columns:1fr}.mast small{max-width:45%;text-align:right}}
 </style>
 </head>
 <body>
@@ -33,43 +40,34 @@ footer{margin:25px 0 35px;color:var(--rust);font:italic 1.2rem Georgia,serif}@me
 </main>
 <script>
 const cards = [
-  ["get back into reading","снова начать читать","start reading again after a break","I’m trying to get back into reading. I started with short stories.",
-    "I used to read all the time. After a year without finishing a book, I want to ___.","I haven’t read for pleasure since college. This summer I’d like to ___.","get back into reading","снова начать читать",["make time for reading","go in blind","give up halfway through"]],
-  ["be in a reading slump","переживать период, когда читать совсем не тянет","go through a period when nothing makes you want to read","I’m in a bit of a reading slump. Nothing on my shelf sounds good.",
-    "I’ve started four books this month, and none has held my attention. I think I’m ___.","I keep borrowing books and returning them unopened. I might be ___.","in a reading slump","в периоде, когда совсем не тянет читать",["back into reading","through the first chapter","ready for the next book"]],
-  ["make time for reading","находить время на чтение","set aside part of your day to read","I make time for reading by putting my phone away before bed.",
-    "I still read every day, even with my packed schedule. I ___ by taking a book on my commute.","Even on busy days, I ___ by reading for ten minutes at lunch.","make time for reading","нахожу время на чтение",["go in blind","give up halfway through","get back into reading"]],
-  ["have a hard time getting into a book","с трудом втягиваться в книгу","struggle to get interested in a book at the start","I had a hard time getting into it at first, but by chapter three I was hooked.",
-    "So many characters appeared in chapter one that I ___ it at first. Once I knew who was who, I enjoyed it.","The opening was slow, so I ___ it at first. It picked up around page fifty.","had a hard time getting into","с трудом втянулась в неё",["could follow","gave up on","skimmed"]],
-  ["I couldn’t put it down","я не могла оторваться от книги","enjoy a book so much you can’t stop reading","I was going to read one chapter, but I couldn’t put it down.",
-    "I meant to go to sleep at eleven, but ___ and finished it at two in the morning.","I usually read a few pages on the train. This time I missed my stop because ___.","I couldn’t put it down","я не могла от неё оторваться",["it wasn’t really my thing","I gave up on it halfway through","I had a hard time getting into it"],["I could not put it down"]],
-  ["give up on a book halfway through","бросить книгу на середине","stop reading a book roughly in the middle","I gave up on it halfway through. I realized I didn’t care how it ended.",
-    "At page 150 out of 300, I decided I didn’t care how it ended, so I ___.","I read about half of the novel, then I ___.","gave up on it halfway through","бросила её на середине",["couldn’t put it down","read the rest in one sitting","got back into it"],["gave up on the book halfway through","gave up on it half way through"]],
-  ["keep me guessing","заставлять гадать, что произойдёт дальше","make it hard to predict what happens next","The mystery kept me guessing right up to the last page.",
-    "Every time I thought I knew who did it, a new clue changed my mind. The story really ___.","I changed my mind about who the killer was three times. The mystery ___ right up to the last page.","kept me guessing","заставляла меня гадать",["gave the ending away","was easy to predict","wasn’t really my thing"]],
-  ["it’s not really my thing","это не совсем моё","say a genre or activity doesn’t suit your taste","Fantasy isn’t really my thing, but I’ll try it if a friend recommends a book.",
-    "I can see why people like horror. Personally, ___, so I rarely pick it up.","Would I read another celebrity memoir? Probably not. ___.","it’s not really my thing","это не совсем моё",["it lived up to the hype","I couldn’t put it down","it’s right up my alley"],["it is not really my thing"]],
-  ["live up to the hype","оправдать ожидания после восторженных отзывов","be as good as all the excited reviews made you expect","Everyone was talking about it, and I think it actually lived up to the hype.",
-    "All my friends said it was the best book of the year. After reading it, I could see why. It ___.","People online called it the best thriller of the year. I was skeptical, but it actually ___.","lived up to the hype","оправдал ожидания",["was overhyped","fell short of my expectations","wasn’t really my thing"]],
-  ["resonate with me","откликнуться, напомнить о собственном опыте","feel personally meaningful because it connects with your experience","The part about starting over in a new city really resonated with me.",
-    "The main character felt torn between two languages. That really ___ because I grew up bilingual, too.","I’ve been a caregiver myself, so the part about looking after a parent really ___.","resonated with me","мне откликнулась",["felt nothing like my experience","made me stop reading","seemed far-fetched"]],
-  ["stay with me long after I finished it","ещё долго не выходить из головы после прочтения","remain on your mind well after you’ve finished reading","That last scene stayed with me long after I finished it.",
-    "I read it last winter, and months later I was still thinking about that final scene. It ___.","I barely remember the plot now, but that final conversation ___.","stayed with me long after I finished it","долго не выходил из головы после прочтения",["slipped my mind almost immediately","made me give up halfway through","didn’t leave much of an impression"],["stayed with me long after I finished the book"]],
-  ["go in blind","начать читать, заранее ничего не зная о сюжете","start a book without finding out what it’s about first","If you read it, go in blind. Even the blurb gives too much away.",
-    "Skip the trailer and don’t even read the back cover. You’ll have more fun if you ___.","I won’t tell you anything about the plot. Trust me, it’s better to ___.","go in blind","начать читать, ничего не зная о сюжете",["give up halfway through","look up the ending","read the reviews first"]]
-].map(([phrase,ru,meaning,example,context,recall,answer,cue,distractors,alternatives=[]]) => ({phrase,ru,meaning,example,context,recall,answer,cue,distractors,alternatives}));
+  ["get back into reading","снова начать читать","start reading again after a break","I want to get back into reading. I’ll start with a short book.","I stopped reading last year, but I want to ___.","I used to read every night. This year I want to ___.","get back into reading","снова начать читать",["finish this book","read less","give up on it"],[],["I want to get back ___ reading.","into",["in","to","on"]]],
+  ["be in a reading slump","переживать период, когда читать совсем не тянет","go through a period when you don’t feel like reading","I’m in a reading slump. I don’t feel like reading anything.","I don’t feel like reading, even when I have time. I think I’m ___.","I usually love books, but right now I might be ___.","in a reading slump","в периоде, когда совсем не тянет читать",["back into reading","almost done with my book","ready to start a new book"],[],["I’m ___ a reading slump.","in",["on","at","into"]]],
+  ["make time for reading","находить время на чтение","find time in your day to read","I make time for reading before bed.","I’m busy, but I still ___ by reading for ten minutes at lunch.","Even on busy days, I ___ before bed.","make time for reading","нахожу время на чтение",["read only on weekends","forget to read","watch TV"],[],["I always make time ___ reading.","for",["to","of","on"]]],
+  ["have a hard time getting into a book","с трудом втягиваться в книгу","find it hard to enjoy a book at first","I had a hard time getting into it at first, but then I liked it.","The first part was slow, so I ___ it at first.","The first chapter was hard to follow, so I ___ it at first.","had a hard time getting into","с трудом втянулась в неё",["got into","really liked","loved"],[],["I had a hard time getting ___ this book.","into",["in","on","to"]]],
+  ["I couldn’t put it down","я не могла оторваться от книги","enjoy a book so much you can’t stop reading","I wanted to go to bed, but I couldn’t put it down.","I planned to read one page, but ___ and finished the book that night.","I read until 2 a.m. because ___.","I couldn’t put it down","я не могла от неё оторваться",["I put it down","I lost interest","I stopped reading"],["I could not put it down"],["I read until midnight. I couldn’t put it ___.","down",["off","out","away"]]],
+  ["give up on a book halfway through","бросить книгу на середине","stop reading a book around the middle","I gave up on it halfway through. I didn’t care how it ended.","I read half of the book, got bored, and ___.","I only read the first half. I ___.","gave up on it halfway through","бросила её на середине",["finished it that night","read it again","kept reading"],["gave up on the book halfway through","gave up on it half way through"],["I gave up ___ the book halfway through.","on",["at","for","with"]]],
+  ["keep me guessing","заставлять гадать, что произойдёт дальше","make it hard to guess what happens next","The mystery kept me guessing until the last page.","I never knew what would happen next. The book ___.","I had no idea how the story would end. It ___.","kept me guessing","заставляла меня гадать",["gave away the ending","was easy to guess","put me to sleep"],[],["The book kept ___ guessing.","me",["I","my","mine"]]],
+  ["it’s not really my thing","это не совсем моё","say you don’t usually enjoy this kind of thing","I’ve tried reading fantasy. It’s not really my thing.","I’ve read a few books about space. I never enjoy them. ___.","Would I read another book like this? Probably not. ___.","it’s not really my thing","это не совсем моё",["It’s my favorite kind of book","I loved it","I couldn’t put it down"],["it is not really my thing"],["It’s not really ___ thing.","my",["me","I","mine"]]],
+  ["live up to the hype","оправдать ожидания после восторженных отзывов","be as good as people said it would be","Everyone loved the book. I think it lived up to the hype.","My friends said it was great. I read it and thought so too. It ___.","Everyone online said the book was amazing. It really ___.","lived up to the hype","оправдал ожидания",["was worse than they said","was nothing special","wasn’t that good"],[],["It lived ___ to the hype.","up",["on","out","off"]]],
+  ["resonate with me","откликнуться, напомнить о собственном опыте","feel connected to your own life or feelings","The part about moving to a new city really resonated with me.","She missed her family after moving away. That ___ because I felt the same when I moved.","I grew up in a small town too, so that part really ___.","resonated with me","мне откликнулась",["felt very different from my life","made no sense to me","was hard to believe"],[],["That part resonated ___ me.","with",["to","for","at"]]],
+  ["stay with me long after I finished it","ещё долго не выходить из головы после прочтения","make you keep thinking about it after you finish","That last scene stayed with me long after I finished it.","I still thought about the ending months later. It ___.","I finished the book months ago, but I still think about the last scene. It ___.","stayed with me long after I finished it","долго не выходил из головы после прочтения",["was easy to forget","didn’t seem important","didn’t matter to me"],["stayed with me long after I finished the book"],["It stayed ___ me long after I finished it.","with",["to","at","from"]]],
+  ["go in blind","начать читать, заранее ничего не зная о сюжете","start a book without knowing what happens","Go in blind. You’ll enjoy the story more that way.","Don’t read anything about the story before you start. It’s more fun if you ___.","I won’t tell you what happens. It’s better to ___.","go in blind","начать читать, ничего не зная о сюжете",["read the ending first","look up the story","ask what happens"],[],["It’s better to go ___ blind.","in",["into","on","out"]]]
+].map(([phrase,ru,meaning,example,context,recall,answer,cue,distractors,alternatives,particle]) =>
+  ({phrase,ru,meaning,example,context,recall,answer,cue,distractors,alternatives,particle}));
 
-const titles = {study:"Explore",match:"Match",context:"In context",recall:"Recall",ratings:"Your snapshot",review:"Review"};
-const stages = ["study","match","context","recall","ratings"];
-const quizStages = ["match","context","recall"];
+const titles = {study:"Explore",particles:"Small words",match:"Match",context:"In context",recall:"Recall",ratings:"Your snapshot",review:"Review"};
+const stages = ["study","particles","match","context","recall","ratings"];
+const quizStages = ["particles","match","context","recall"];
 const directions = {
   study:"Read the expression and see how it sounds in a sentence.",
+  particles:"Choose the missing word. Pay attention to prepositions and other small words in each expression.",
   match:"Choose the meaning of the expression.",
   context:"Choose the expression that best fits the situation.",
   recall:"Type the missing expression. Use the meaning in Russian if you need it.",
   review:"Recall the expressions you marked for review or missed in a previous round."
 };
-const levels = ["","Needs another look","I recognize it","I can recall it"];
+const levels = ["","I need more practice","I recognize it","I can recall it"];
+const ratingDescriptions = ["","I needed the answer or a hint.","I know what it means when I see it.","I can remember it without help."];
 const indexes = cards.map((_,index) => index);
 const storageKey = "books-beyond-vocabulary-v1";
 const nav = document.getElementById("nav");
@@ -89,9 +87,12 @@ function makeRound(items = indexes) {
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved?.rounds?.recall && titles[saved.stage]) return saved;
+    if (saved?.rounds?.recall && titles[saved.stage]) {
+      saved.rounds.particles ??= makeRound();
+      return saved;
+    }
   } catch {}
-  return {stage:"study",study:0,rounds:{match:makeRound(),context:makeRound(),recall:makeRound(),review:makeRound([])},ratings:{},reviewed:{}};
+  return {stage:"study",study:0,rounds:{particles:makeRound(),match:makeRound(),context:makeRound(),recall:makeRound(),review:makeRound([])},ratings:{},reviewed:{}};
 }
 function save() {
   try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {}
@@ -149,14 +150,18 @@ function renderStudy() {
     + escapeHtml(card.ru) + '</p></details></article><div class="actions"></div>';
   panel.querySelector(".actions").append(
     button("Previous",() => { state.study--; go("study"); },false,state.study === 0),
-    button(last ? "Start matching" : "Next expression",() => {
-      if (last) go("match");
+    button(last ? "Practice small words" : "Next expression",() => {
+      if (last) go("particles");
       else { state.study++; go("study"); }
     },true)
   );
 }
 function questionFor(stage,index) {
   const card = cards[index];
+  if (stage === "particles") {
+    const [prompt,answer,distractors] = card.particle;
+    return {prompt:gap(prompt),answer,options:shuffle([answer,...distractors]),feedback:prompt.replace("___",answer)};
+  }
   if (stage === "match") {
     const distractors = shuffle(indexes.filter(item => item !== index)).slice(0,3).map(item => cards[item].meaning);
     return {prompt:escapeHtml(card.phrase),answer:card.meaning,options:shuffle([card.meaning,...distractors])};
@@ -244,7 +249,7 @@ function renderRound(stage) {
     feedback.hidden = false;
     feedback.classList.toggle("try",result.status !== "correct");
     feedback.innerHTML = '<p><strong>' + (result.status === "correct" ? "Correct!" : "Answer") + '</strong> · '
-      + escapeHtml(question.answer) + '</p><p>' + escapeHtml(card.example) + '</p>';
+      + escapeHtml(question.feedback ?? question.answer) + '</p><p>' + escapeHtml(card.example) + '</p>';
     actions.replaceChildren(button(round.position === round.order.length - 1 ? "See result" : "Next question",() => {
       round.position++;
       go(stage);
@@ -279,7 +284,7 @@ function renderRound(stage) {
 function renderRoundEnd(stage,round) {
   const correct = Object.values(round.results).filter(result => result.status === "correct");
   const independent = correct.filter(result => !result.firstMiss && !result.usedHint).length;
-  const next = {match:"context",context:"recall",recall:"ratings",review:"ratings"}[stage];
+  const next = {particles:"match",match:"context",context:"recall",recall:"ratings",review:"ratings"}[stage];
   panel.innerHTML = heading(stage) + '<p><strong>' + correct.length + ' / ' + round.order.length
     + ' correct</strong> · ' + independent + ' on the first try without a hint</p><div class="actions"></div>';
   panel.querySelector(".actions").append(
@@ -296,41 +301,74 @@ function needsReview(index) {
     return result && (result.status !== "correct" || result.firstMiss || result.usedHint);
   });
 }
-function renderRatings() {
-  panel.innerHTML = heading("ratings") + '<p class="instructions">Rate how well you remember each expression. Your chart updates as you go.</p>'
-    + '<p class="legend">1 · Needs another look &nbsp; 2 · I recognize it &nbsp; 3 · I can recall it</p>'
-    + '<div class="ratings"></div><div class="chart" aria-live="polite"></div><div class="actions"></div>';
-  const list = panel.querySelector(".ratings");
-  for (const [index,card] of cards.entries()) {
-    const row = document.createElement("div");
-    row.className = "rating";
-    const text = document.createElement("span");
-    text.textContent = card.phrase;
-    row.append(text);
-    for (let level = 1; level <= 3; level++) {
-      const item = button(String(level),() => {
-        if (state.ratings[index] !== level) delete state.reviewed[index];
-        state.ratings[index] = level;
-        for (const option of row.querySelectorAll("button")) option.setAttribute("aria-pressed",String(option === item));
-        save();
-        updateChart();
-      });
-      item.setAttribute("aria-label",card.phrase + ": " + levels[level]);
-      item.setAttribute("aria-pressed",String(state.ratings[index] === level));
-      row.append(item);
-    }
-    list.append(row);
-  }
-  updateChart();
+function saveRating(index, level) {
+  if (state.ratings[index] !== level) delete state.reviewed[index];
+  state.ratings[index] = level;
+  save();
 }
-function updateChart() {
-  const ratings = Object.values(state.ratings);
-  const counts = [3,2,1].map(level => ratings.filter(rating => rating === level).length);
-  panel.querySelector(".chart").innerHTML = '<h3>' + ratings.length + ' / ' + cards.length + ' rated</h3><div class="bars">'
-    + counts.map((count,index) => '<div class="bar"><span>' + levels[3 - index] + '</span><div aria-hidden="true"><i style="width:'
-      + (count / cards.length * 100) + '%"></i></div><strong>' + count + '</strong></div>').join("") + '</div>';
+
+function renderRatings(position = indexes.findIndex(index => !state.ratings[index])) {
+  if (position === -1 || position === cards.length) {
+    renderSnapshot();
+    return;
+  }
+  const card = cards[position];
+  const count = Object.keys(state.ratings).length;
+  panel.innerHTML = heading("ratings",(position + 1) + " / " + cards.length)
+    + '<p class="instructions">Think back to the exercises. How well do you remember this expression?</p>'
+    + progress(count,cards.length) + '<article class="study"><h3>' + escapeHtml(card.phrase)
+    + '</h3></article><div class="rating-options" role="group" aria-label="How well you remember this expression"></div><div class="actions"></div>';
+  const list = panel.querySelector(".rating-options");
+  function move(next) {
+    renderRatings(next);
+    document.getElementById("stage-title").focus();
+  }
+  for (const level of [3,2,1]) {
+    const item = button("",() => {
+      saveRating(position,level);
+      const next = indexes.find(index => index > position && !state.ratings[index])
+        ?? indexes.find(index => !state.ratings[index]) ?? cards.length;
+      move(next);
+    });
+    item.className = "rating-choice";
+    item.dataset.level = level;
+    item.setAttribute("aria-pressed",String(state.ratings[position] === level));
+    item.innerHTML = '<strong>' + levels[level] + '</strong><span>' + ratingDescriptions[level] + '</span>';
+    list.append(item);
+  }
+  panel.querySelector(".actions").append(
+    button("Previous expression",() => move(position - 1),false,position === 0),
+    button("See results",() => move(cards.length),false,count === 0)
+  );
+}
+
+function renderSnapshot() {
+  const count = Object.keys(state.ratings).length;
   const review = indexes.filter(needsReview);
-  panel.querySelector(".actions").replaceChildren(button(review.length ? "Review " + review.length + " expressions" : "Practice recall again",() => {
+  panel.innerHTML = heading("ratings",count + " / " + cards.length + " rated")
+    + '<p class="instructions">Open a group to see your expressions and change any rating.</p>'
+    + '<div class="chart"></div><div class="actions"></div>';
+  const chart = panel.querySelector(".chart");
+  for (const level of [3,2,1]) {
+    const rated = indexes.filter(index => state.ratings[index] === level);
+    const group = document.createElement("details");
+    group.className = "rating-group";
+    group.dataset.level = level;
+    group.innerHTML = '<summary><span>' + levels[level] + '</span><strong>' + rated.length
+      + '</strong><span class="meter" aria-hidden="true"><i style="width:' + (rated.length / cards.length * 100)
+      + '%"></i></span></summary><div class="rating-items"></div>';
+    const items = group.querySelector(".rating-items");
+    if (rated.length === 0) items.textContent = "No expressions in this group yet.";
+    for (const index of rated) {
+      items.append(button(cards[index].phrase,() => {
+        renderRatings(index);
+        document.getElementById("stage-title").focus();
+      }));
+    }
+    chart.append(group);
+  }
+  const actions = panel.querySelector(".actions");
+  actions.append(button(review.length ? "Review " + review.length + " expressions" : "Practice recall again",() => {
     if (review.length) {
       state.rounds.review = makeRound(review);
       go("review");
@@ -339,6 +377,12 @@ function updateChart() {
       go("recall");
     }
   },true));
+  if (count < cards.length) {
+    actions.append(button("Continue rating",() => {
+      renderRatings();
+      document.getElementById("stage-title").focus();
+    }));
+  }
 }
 const state = load();
 render();
